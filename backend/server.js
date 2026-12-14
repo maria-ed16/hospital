@@ -33,10 +33,75 @@ function readDB() {
     return db;
 }
 
-// SALVAR BANCO DE DADOS
-function writeDB(data) {
-    fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
-}
+
+// SALVAR TRIAGEM E ATUALIZAR PACIENTE
+app.post("/triagem", (req, res) => {
+    try {
+        const db = readDB();
+
+        const pacienteId = Number(req.body.pacienteId);
+        const nome = (req.body.nome || "").trim();
+        const temperatura = Number(req.body.temperatura);
+
+        if (!pacienteId || !nome || !req.body.sintoma ||
+            req.body.temperatura === undefined ||
+            req.body.temperatura === "") {
+            return res.status(400).json({
+                erro: "Selecione um paciente e preencha os campos obrigatórios."
+            });
+        }
+
+        const paciente = db.pacientes.find(p =>
+            Number(p.id) === pacienteId
+        );
+
+        if (!paciente) {
+            return res.status(404).json({
+                erro: "Paciente não encontrado."
+            });
+        }
+
+        if (paciente.status !== "triagem") {
+            return res.status(400).json({
+                erro: "Este paciente já saiu da fila de triagem."
+            });
+        }
+
+        let risco = req.body.risco || "verde";
+
+        const triagem = {
+            id: Date.now(),
+            pacienteId: paciente.id,
+            nome: paciente.nome,
+            sintoma: req.body.sintoma,
+            temperatura: temperatura,
+            alergia: req.body.alergia || "",
+            observacao: req.body.observacao || "",
+            risco: risco,
+            status: "aguardando_medico",
+            createdAt: new Date().toISOString()
+        };
+
+        db.triagens.push(triagem);
+
+        paciente.status = "aguardando_medico";
+
+        writeDB(db);
+
+        return res.status(201).json({
+            mensagem: "Triagem salva com sucesso!",
+            triagem: triagem
+        });
+
+    } catch (erro) {
+        console.error("Erro na triagem:", erro);
+
+        return res.status(500).json({
+            erro: "Erro ao salvar a triagem."
+        });
+    }
+});
+
 
 // LOGIN
 app.post("/login", (req, res) => {
