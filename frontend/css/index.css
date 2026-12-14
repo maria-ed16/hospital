@@ -1,4 +1,8 @@
-/* Reset */
+
+/* ========================================
+   RESET GERAL
+======================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -6,91 +10,269 @@
     font-family: "Segoe UI", Arial, sans-serif;
 }
 
-/* Fundo */
+/* ========================================
+   FUNDO PRINCIPAL
+======================================== */
+
 body {
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(135deg, #132d8c, #3e5ebf, #2858a4);
+    padding: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #303f78,
+        #4056a8,
+        #26305f
+    );
 }
 
-/* Caixa de Login */
+/* ========================================
+   CARTÃO DE LOGIN
+======================================== */
+
 .container {
-    width: 350px;
-    background: #fffcfc;
-    padding: 35px;
-    border-radius: 18px;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 780px;
+
+    background: #ffffff;
+
+    padding: 65px 54px 100px;
+
+    border-radius: 40px;
+
     text-align: center;
+
+    box-shadow: 0 20px 45px rgba(15, 25, 65, 0.20);
+
     animation: aparecer 0.7s ease;
 }
 
-/* Título */
-.container h2 {
-    color: #214bca;
-    margin-bottom: 25px;
-    font-size: 28px;
+/* ========================================
+   LOGO SANTA SAÚDE
+======================================== */
+
+.logo-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 45px;
 }
 
-/* Campos */
+.logo-login img {
+    width: 215px;
+    height: 215px;
+
+    object-fit: contain;
+
+    border-radius: 25px;
+}
+
+/* ========================================
+   TÍTULO
+======================================== */
+
+.container h2 {
+    color: #111111;
+
+    font-size: 29px;
+    font-weight: 700;
+
+    margin-bottom: 3px;
+}
+
+/* ========================================
+   SUBTÍTULO
+======================================== */
+
+.subtitulo {
+    color: #333333;
+
+    font-size: 22px;
+
+    margin-bottom: 36px;
+}
+
+/* ========================================
+   FORMULÁRIO
+======================================== */
+
+#formLogin {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+/* ========================================
+   CAMPOS DE USUÁRIO E SENHA
+======================================== */
+
 .container input {
     width: 100%;
-    padding: 14px;
-    margin: 10px 0;
-    border: 2px solid #cdd9e1;
-    border-radius: 10px;
-    font-size: 16px;
+    height: 88px;
+
+    padding: 0 30px;
+
+    background: #f4f8fc;
+
+    border: 2px solid #d6e1eb;
+    border-radius: 25px;
+
+    font-size: 23px;
+    color: #252b58;
+
+    outline: none;
+
     transition: 0.3s;
+}
+
+.container input::placeholder {
+    color: #858b95;
 }
 
 .container input:focus {
-    outline: none;
-    border-color: #1f397b;
-    box-shadow: 0 0 10px rgba(40, 101, 186, 0.3);
+    border-color: #4056a8;
+
+    background: #eaf1fc;
+
+    box-shadow: 0 0 12px rgba(64, 86, 168, 0.15);
 }
 
-/* Botão */
+/* ========================================
+   BOTÃO ENTRAR
+======================================== */
+
 .container button {
     width: 100%;
-    padding: 14px;
-    margin-top: 20px;
-    background: linear-gradient(135deg, #3c70ca, #3250c9);
-    color: white;
+    height: 95px;
+
+    margin-top: 0;
+
+    background: linear-gradient(
+        135deg,
+        #40508f,
+        #252b58
+    );
+
+    color: #ffffff;
+
     border: none;
-    border-radius: 10px;
-    font-size: 17px;
-    cursor: pointer;
-    transition: 0.3s;
+    border-radius: 25px;
+
+    font-size: 29px;
     font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 12px 25px rgba(37, 43, 88, 0.15);
+
+    transition: 0.3s;
 }
 
 .container button:hover {
+    background: linear-gradient(
+        135deg,
+        #4b64b4,
+        #252b58
+    );
+
     transform: translateY(-2px);
-    background: linear-gradient(135deg, #3259db, #5892e5);
-    box-shadow: 0 8px 20px rgb(73, 145, 233);
+
+    box-shadow: 0 12px 25px rgba(37, 43, 88, 0.25);
 }
 
 .container button:active {
     transform: scale(0.98);
 }
 
-/* Animação */
+.container button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ========================================
+   MENSAGEM DE LOGIN
+======================================== */
+
+#mensagem {
+    margin-top: 10px;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    color: #252b58;
+}
+
+/* ========================================
+   ANIMAÇÃO
+======================================== */
+
 @keyframes aparecer {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(25px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* Responsividade */
-@media (max-width: 400px) {
-    .container {
-        width: 90%;
-        padding: 25px;
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 18px;
     }
-}
+
+    .container {
+        max-width: 100%;
+
+        padding: 40px 24px 55px;
+
+        border-radius: 28px;
+    }
+
+    .logo-login {
+        margin-bottom: 30px;
+    }
+
+    .logo-login img {
+        width: 160px;
+        height: 160px;
+    }
+
+    .container h2 {
+        font-size: 23px;
+    }
+
+    .subtitulo {
+        font-size: 16px;
+        margin-bottom: 28px;
+    }
+
+    #formLogin {
+        gap: 18px;
+    }
+
+    .container input {
+        height: 65px;
+        font-size: 18px;
+        border-radius: 18px;
+        padding: 0 20px;
+    }
+
+    .container button {
+        height: 70px;
+        font-size: 22px;
+        border-radius: 18px;
+    }
+    }
